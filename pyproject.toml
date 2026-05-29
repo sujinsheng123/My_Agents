@@ -1,0 +1,39 @@
+[project]
+name = "simpleagents"
+version = "0.1.0"
+description = "从零实现的轻量级 AI Agent 框架"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dashscope>=1.25.19",
+    "fastapi>=0.136.3",
+    "gradio>=6.15.2",
+    "neo4j>=6.2.0",
+    "openai>=2.38.0",
+    "pymupdf>=1.27.2.3",
+    "python-dotenv>=1.2.2",
+    "python-multipart>=0.0.29",
+    "qdrant-client>=1.18.0",
+    "sentence-transformers>=5.5.1",
+    "textual>=8.2.7",
+    "uvicorn>=0.48.0",
+]
+
+[tool.uv]
+package = true
+
+[project.scripts]
+simpleagents = "gui.gradio_app:main"
+simpleagents-cli = "main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.20.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "agents", "tools", "tools/builtin", "memory", "memory/rag", "memory/storage", "memory/types", "context", "gui"]
